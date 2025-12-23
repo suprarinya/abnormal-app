@@ -1,0 +1,27 @@
+<div class="d-flex align-items-center justify-content-between mb-3">
+    <h3 class="m-0">Dashboard</h3>
+    <button class="btn btn-outline-primary" (click)="reload()">Reload</button>
+  </div>
+  
+  <div *ngIf="loading()" class="alert alert-secondary">Loading...</div>
+  
+  <div class="row g-3" *ngIf="!loading()">
+    <div class="col-12 col-md-4">
+      <div class="card">
+        <div class="card-body">
+          <div class="text-muted small">Total Registers</div>
+          <div class="display-6">{{ items().length }}</div>
+        </div>
+      </div>
+    </div>
+  
+    <div class="col-12 col-md-4">
+      <div class="card">
+        <div class="card-body">
+          <div class="text-muted small">Today</div>
+          <div class="display-6">{{ countToday() }}</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  

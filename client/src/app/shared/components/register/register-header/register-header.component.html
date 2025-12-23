@@ -1,0 +1,44 @@
+<div class="card" [formGroup]="form">
+  <div class="card-body">
+    <div class="row g-3 align-items-end">
+      
+      <div class="col-12 col-md-3">
+        <label class="form-label">Date</label>
+        <input
+          class="form-control"
+          type="date"
+          formControlName="date"
+        />
+      </div>
+
+      <div class="col-12 col-md-3">
+        <label class="form-label">Section</label>
+        <select
+          class="form-select"
+          formControlName="section"
+        >
+          <option *ngFor="let s of sections" [value]="s.code">
+            {{ s.code }} - {{ s.name }}
+          </option>
+        </select>
+      </div>
+
+      <div class="col-12 col-md-6">
+        <label class="form-label">Product</label>
+        <select
+          class="form-select"
+          formControlName="product"
+        >
+          <option *ngFor="let p of products" [value]="p.code">
+            {{ p.code }} - {{ p.name }}
+          </option>
+        </select>
+      </div>
+
+    </div>
+
+    <div class="text-muted small mt-2">
+      Register no will be generated when you submit (YYMMDD-XX).
+    </div>
+  </div>
+</div>

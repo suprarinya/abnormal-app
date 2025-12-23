@@ -1,0 +1,19 @@
+<div class="d-flex align-items-center justify-content-between mb-3">
+    <h3 class="m-0">Register Change point & Abnormal Control</h3>
+    <button class="btn btn-primary" [disabled]="saving()" (click)="submit()">Submit</button>
+  </div>
+  
+  <app-register-header
+    [form]="headerForm"
+    [sections]="sections()"
+    [products]="products()">
+  </app-register-header>
+  
+  <div class="mt-3" *ngIf="message()">
+    <div class="alert alert-info py-2 mb-0">{{ message() }}</div>
+  </div>
+  
+  <div class="mt-3">
+    <app-process-grid [processesForm]="processesForm"></app-process-grid>
+  </div>
+  

@@ -1,0 +1,71 @@
+<div class="d-flex align-items-start justify-content-between">
+  <div>
+    <div class="fw-semibold">Edit: {{ processName }} / {{ columnLabel }}</div>
+    <div class="text-muted small">Set status + details for this cell</div>
+  </div>
+  <button class="btn btn-sm btn-outline-secondary" (click)="close.emit()">Close</button>
+</div>
+
+<form class="row g-3 mt-1" [formGroup]="colForm">
+  <div class="col-12 col-md-3">
+    <label class="form-label">Status</label>
+    <select class="form-select" formControlName="status">
+      <option value="NORMAL">NORMAL</option>
+      <option value="ABNORMAL">ABNORMAL</option>
+      <option value="-">-</option>
+    </select>
+  </div>
+
+  <div class="col-12 col-md-4">
+    <label class="form-label">Sub Process Name</label>
+    <input class="form-control" formControlName="subProcessName" placeholder="Type..." />
+  </div>
+
+  <div class="col-12 col-md-5">
+    <label class="form-label">Machine No.</label>
+    <input class="form-control" formControlName="machineNo" placeholder="Type..." />
+  </div>
+
+  <div class="col-12">
+    <label class="form-label">Abnormal Type</label>
+    <div class="d-flex gap-3 flex-wrap">
+      <div class="form-check">
+        <input class="form-check-input" type="checkbox"
+               [checked]="hasType('Safety')"
+               (change)="toggleType('Safety', ($any($event.target)).checked)" />
+        <label class="form-check-label">Safety</label>
+      </div>
+
+      <div class="form-check">
+        <input class="form-check-input" type="checkbox"
+               [checked]="hasType('Quality')"
+               (change)="toggleType('Quality', ($any($event.target)).checked)" />
+        <label class="form-check-label">Quality</label>
+      </div>
+
+      <div class="form-check">
+        <input class="form-check-input" type="checkbox"
+               [checked]="hasType('Other')"
+               (change)="toggleType('Other', ($any($event.target)).checked)" />
+        <label class="form-check-label">Other</label>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-12 col-md-6">
+    <label class="form-label">Abnormal Point</label>
+    <textarea class="form-control" rows="2" formControlName="abnormalPoint"
+              placeholder="Explain change point / abnormal point..."></textarea>
+  </div>
+
+  <div class="col-12 col-md-6">
+    <label class="form-label">Progress Result</label>
+    <textarea class="form-control" rows="2" formControlName="progressResult"
+              placeholder="Action / result..."></textarea>
+  </div>
+
+  <div class="col-12 col-md-6">
+    <label class="form-label">PIC Section</label>
+    <input class="form-control" formControlName="picSection" placeholder="Who is responsible..." />
+  </div>
+</form>
